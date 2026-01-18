@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TAX-ify</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Nigeria Tax Calculator</h1>
+        <p class="subtitle">Calculate your tax and see exactly what you take home.</p>
+    </div>
+
+
+  <div class="tabs">
+    <button class="tab active" data-tab="individual">Individual</button>
+    <button class="tab" data-tab="company">Company</button>
+  </div>
+
+  <!-- INDIVIDUAL -->
+  <section id="individual" class="panel active">
+    <div class="field">
+      <label>
+        Annual Salary
+        <span class="tooltip" data-tip="Your total salary before tax for one year.">❓</span>
+      </label>
+      <input type="number" id="salary">
+    </div>
+
+    <div class="field">
+      <label>
+        Annual Rent Paid
+        <span class="tooltip" data-tip="Total rent you paid this year. Used for rent relief.">❓</span>
+      </label>
+      <input type="number" id="rent">
+    </div>
+
+    <div class="field">
+      <label>
+        Pension Contribution
+        <span class="tooltip" data-tip="Total pension contributions you personally made this year.">❓</span>
+      </label>
+      <input type="number" id="pension">
+    </div>
+    <div class="btn-calc">
+        <button onclick="calculateIndividual()">Calculate Tax</button>
+    </div>
+    
+  </section>
+
+  <!-- COMPANY -->
+  <section id="company" class="panel">
+    <div class="field">
+      <label>
+        Annual Turnover
+        <span class="tooltip" data-tip="Total revenue earned by the company in one year.">❓</span>
+      </label>
+      <input type="number" id="turnover">
+    </div>
+
+    <div class="field">
+      <label>
+        Profit Before Tax
+        <span class="tooltip" data-tip="Company profit after expenses but before tax.">❓</span>
+      </label>
+      <input type="number" id="profit">
+    </div>
+
+    <div class="field">
+      <label>
+        Total Assets
+        <span class="tooltip" data-tip="Total value of company assets. Used to determine small-company exemption.">❓</span>
+      </label>
+      <input type="number" id="assets">
+    </div>
+
+    <button onclick="calculateCompany()">Calculate Tax</button>
+  </section>
+
+  <!-- RESULT -->
+  <section id="result" class="result hidden">
+    <h2>Tax Breakdown</h2>
+    <div id="breakdown"></div>
+
+    <button onclick="window.print()">🖨️ Print / Save as PDF</button>
+  </section>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
